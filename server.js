@@ -16,6 +16,7 @@ app.post("/upload", express.raw({ type: "image/jpeg", limit: "2mb" }), (req, res
   latest = req.body;
   lastTime = Date.now();
   for (const v of viewers) {
+    if (v.writableNeedDrain) continue; // viewer too slow: drop frame instead of queuing lag
     v.write(`--frame\r\nContent-Type: image/jpeg\r\nContent-Length: ${latest.length}\r\n\r\n`);
     v.write(latest);
     v.write("\r\n");
