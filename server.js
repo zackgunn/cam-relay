@@ -4,7 +4,7 @@ const express = require("express");
 const cors = require("cors");
 const app = express();
 
-const API_KEY = process.env.API_KEY || "59810e63deb247f6ad7a65587efe4c4d";
+const API_KEY = process.env.API_KEY || "77271dfd1a3e54cf46c4cdd9486d65f7";
 let latest = null;
 let lastTime = 0;
 const viewers = new Set();
